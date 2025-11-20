@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gia Phả Họ Nguyễn - SPA Demo</title>
+    <!-- <link rel="stylesheet" href="../css/style.css"> -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/thanhphan.css">
+    <link rel="stylesheet" href="../css/sukien.css">
+    <link rel="stylesheet" href="../css/modals.css">
+    <link rel="stylesheet" href="../css/pha_do.css">
+</head>
+
+<body>
+    <div class="top-admin-controls">
+        <button id="list-member-button" class="nav-button admin-button"
+            style="width: 100px; height: 30px; font-size: 20px; margin: 2px 0 0 10px;">Danh Sách</button>
+        <button id="admin-activities-button" class="nav-button admin-button"
+            style="width: 100px; height: 30px; font-size: 20px; margin: 2px 0 0 10px;">Hoạt Động</button>
+        <div class="dropdown-wrapper">
+            <button id="add-member-button" class="nav-button admin-button"
+                style="width: 100px; height: 30px; font-size: 20px; margin: 2px 0 0 10px;">Thêm</button>
+            <div class="dropdown-menu hidden">
+                <button class="dropdown-item" data-target="#add-member-modal">Thêm Thông Tin Thành Viên</button>
+                <button class="dropdown-item" data-target="#add-marriage-modal">Thêm Quan Hệ Hôn Nhân</button>
+                <button class="dropdown-item" data-target="#add-child-modal">Thêm Quan Hệ Con Cái</button>
+                <button class="dropdown-item" data-target="#add-family-modal">Thêm Gia Đình</button>
+                <button class="dropdown-item" data-target="#add-admin-modal">Thêm Admin</button>
+                <!-- <button class="dropdown-item" data-target="#add-family-modal">Thêm Gia Đình</button> -->
+            </div>
+        </div>
+        <div class="dropdown-wrapper">
+            <button id="edit-member-button" class="nav-button admin-button"
+                style="width: 100px; height: 30px; font-size: 20px; margin: 2px 0 0 10px;">Sửa</button>
+            <div class="dropdown-menu hidden">
+                <button class="dropdown-item" data-target="#edit-member-modal">Sửa Thông Tin Thành Viên</button>
+                <button class="dropdown-item" data-target="#edit-marriage-modal">Sửa Quan Hệ Hôn Nhân</button>
+                <button class="dropdown-item" data-target="#edit-child-modal">Sửa Quan Hệ Con Cái</button>
+                <button class="dropdown-item" data-target="#edit-family-modal">Sửa Gia Đình</button>
+            </div>
+        </div>
+        <div class="dropdown-wrapper">
+            <button id="delete-member-button" class="nav-button admin-button"
+                style="width: 100px; height: 30px; font-size: 20px; margin: 2px 0 0 10px;">Xóa</button>
+            <div class="dropdown-menu hidden">
+                <button class="dropdown-item" data-target="#delete-member-modal">Xóa Thông Tin Thành Viên</button>
+                <button class="dropdown-item" data-target="#delete-marriage-modal">Xóa Quan Hệ Hôn Nhân</button>
+                <button class="dropdown-item" data-target="#delete-child-modal">Xóa Quan Hệ Con Cái</button>
+                <button class="dropdown-item" data-target="#delete-family-modal">Xóa Gia Đình</button>
+                <button class="dropdown-item" data-target="#delete-admin-modal">Xóa Admin</button>
+            </div>
+        </div>
+
+        <button id="proposal-button" class="nav-button login-admin-button"
+            style="width: 100px; height: 30px; font-size: 20px; margin: 2px 0 0 10px;">Đề
+            xuất</button>
+        <button id="change-password-btn" class="nav-button login-admin-button"
+            style="width: 130px; height: 30px; font-size: 20px; margin: 2px 0 0 10px;">Đổi Mật Khẩu</button>
+        <button class="nav-button login-button"
+            style="width: 100px; height: 30px; font-size: 20px; margin: 2px 0 0 13px;">Đăng
+            nhập</button>
+        <button class="nav-button register-button"
+            style="width: 100px; height: 30px; font-size: 20px; margin: 2px 0 0 13px;">Đăng
+            ký</button>
+        <div class="user-menu hidden">
+            <img src="../images/default-avatar.jpg" alt="Avatar" class="user-avatar" id="user-avatar">
+            <div class="user-dropdown hidden" id="user-dropdown">
+                <p><strong id="user-name"></strong></p>
+                <p id="user-email"></p>
+                <p id="user-role"></p>
+                <button id="logout-button">Đăng xuất</button>
+            </div>
+        </div>
+
+    </div>
+
+    <header class="spa-header">
+        <div class="header-banner">
+            <img src="../images/dragon_left.png" alt="Rồng Trái" class="dragon-icon">
+            <img src="../images/logo.png" alt="Logo" class="dragon-icon">
+            <img src="../images/dragon_right.png" alt="Rồng Phải" class="dragon-icon">
+        </div>
+
+        <nav class="spa-nav">
+            <button class="nav-button" data-page="trangchu">Trang Chủ</button>
+            <button class="nav-button" data-page="phaky">Phả Ký</button>
+            <button class="nav-button" data-page="phido">Phả Đồ</button>
+            <button class="nav-button" data-page="congduc">Công Đức</button>
+            <button class="nav-button" data-page="thuvien">Thư Viện</button>
+            <button class="nav-button" data-page="sukien">Sự Kiện</button>
+            <button class="nav-button" data-page="tintuc">Tin Tức</button>
+        </nav>
+    </header>
+
+    <!-- đăng nhập -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Đăng Nhập Hệ Thống</h2>
+
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="login-username">Họ và tên</label>
+                    <input type="text" id="login-username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mật khẩu</label>
+                    <input type="password" id="login-password" name="password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="submit-login-button">Đăng nhập</button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Đăng ký -->
+    <div id="dky-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Đăng ký</h2>
+
+            <form class="register-form">
+                <div class="form-group">
+                    <label for="register-username">Họ và tên</label>
+                    <input type="text" id="register-username" name="username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Gmail</label>
+                    <input type="email" id="register-email" name="email" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Mật khẩu</label>
+                    <input type="password" id="register-password" name="password" required autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="register-repassword">Nhập Lại Mật khẩu</label>
+                    <input type="password" id="register-repassword" name="repassword" required
+                        autocomplete="new-repassword">
+                </div>
+                <div class="form-group">
+                    <label for="register-role">Vai trò</label>
+                    <select id="register-role" name="role" required>
+                        <option value="thanhvien">Thành viên</option>
+                        <option value="khach">Khách</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-login-button">Đăng ký</button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Đổi mật khẩu -->
+    <div id="change-password-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+
+            <h2>Đổi Mật Khẩu</h2>
+
+            <form class="change-password-form">
+
+                <div class="form-group">
+                    <label for="current-password">Mật khẩu hiện tại</label>
+                    <input type="text" id="current-password" name="current-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="new-password">Mật khẩu mới</label>
+                    <input type="text" id="new-password" name="new-password" pattern=".{7,}"
+                        title="Mật khẩu phải có ít nhất 7 ký tự." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Nhập lại Mật khẩu mới</label>
+                    <input type="text" id="confirm-password" name="confirm-password" required>
+                </div>
+
+                <p id="password-error" class="error-message" style="display: none;"></p>
+
+                <button type="submit" class="submit-login-button">Xác nhận Đổi Mật Khẩu</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Danh Sách Thành Viên -->
+    <div id="list-member-modal" class="modal-overlay">
+        <div class="modal-content large-modal-content"
+            style="width: 1350px; max-width: 95%; max-height: 90vh; margin: 3% auto;">
+            <span class="close-button list-member-close-button">&times;</span>
+            <h3>DANH SÁCH TẤT CẢ THÀNH VIÊN</h3>
+            <p>Tổng số thành viên: <span id="member-count">0</span></p>
+
+            <div class="table-container" style="overflow-x: auto; overflow-y: scroll; height: 600px;">
+                <table id="member-list-table" style="width: 100%; min-width: 1300px; border-collapse: collapse;">
+                    <thead>
+                        <tr>
+                            <th>IDCaNhan</th>
+                            <th>IDGiaDinh</th>
+                            <th>Tên</th>
+                            <th>Giới Tính</th>
+                            <th>Thế Hệ</th>
+                            <!-- <th>Ngày Sinh</th>
+                            <th>Ngày Mất</th>
+                            <th>Nơi Sinh</th>
+                            <th>Email</th>
+                            <th>SĐT</th> -->
+                            <th style="min-width: 100px;">ID Kết Hôn</th>
+                            <th style="min-width: 100px;">ID Vợ/Chồng</th>
+                            <!-- <th style="min-width: 100px;">Tình trạng Hôn nhân</th> -->
+                            <th style="min-width: 80px;">ID Cha</th>
+                            <th style="min-width: 80px;">ID Mẹ</th>
+                            <!-- <th style="min-width: 100px;">Loại Quan hệ</th> -->
+                        </tr>
+                    </thead>
+                    <tbody id="member-list-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- Hoạt động -->
+    <div id="admin-activities-modal" class="modal-overlay">
+        <div class="modal-content large-modal-content">
+            <span class="close-button admin-activities-close-button">&times;</span>
+
+            <div id="admin-activities-content">
+                <div class="admin-tabs">
+
+                    <button class="tab-button active" data-tab="event-review" id="event-review-tab-button">
+                        Duyệt Sự Kiện
+                    </button>
+
+                    <button class="tab-button" data-tab="user-review" id="user-review-tab-button">
+                        Duyệt Thành Viên
+                    </button>
+
+                    <button class="tab-button" data-tab="proposal-review" id="proposal-review-tab-button">
+                        Duyệt Đề Xuất
+                    </button>
+                </div>
+
+                <div id="event-review" class="tab-content active">
+                    <h3 style="text-align: center;">Danh Sách Sự Kiện</h3>
+                    <div id="pending-events-list">
+                        <p>Đang tải danh sách các sự kiện cần duyệt...</p>
+                    </div>
+                </div>
+
+                <div id="user-review" class="tab-content">
+                    <h3 style="text-align: center;">Danh Sách Tài Khoản Chờ Duyệt</h3>
+                    <div id="pending-users-list">
+                        <p>Phần này sẽ hiển thị danh sách tài khoản chờ duyệt.</p>
+                    </div>
+                </div>
+
+                <div id="proposal-review" class="tab-content">
+                    <h3 style="text-align: center;">Danh Sách Đề Xuất Sửa Đổi</h3>
+                    <div id="pending-proposals-list">
+                        <p>Phần này sẽ hiển thị danh sách các đề xuất chờ duyệt.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Đề xuất -->
+    <div id="proposal-modal" class="modal-overlay">
+        <div class="modal-content large-modal-content"> <span class="close-button proposal-close-button">&times;</span>
+            <h2>Đề Xuất Sửa Đổi Thông Tin</h2>
+
+            <form class="proposal-form">
+                <div class="form-group">
+                    <label for="proposer-name">Họ tên người đề xuất</label>
+                    <input type="text" id="proposer-name" name="proposer-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="proposal-issue">Vấn đề muốn đề xuất sửa đổi</label>
+                    <textarea id="proposal-issue" name="proposal-issue" rows="8" required></textarea>
+                </div>
+                <button type="submit" class="submit-proposal-button">Gửi</button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Đăng ký thêm sự kiện -->
+    <div id="event-register-modal" class="modal-overlay">
+        <div class="modal-content medium-modal-content">
+            <span class="close-button event-register-close-button">&times;</span>
+
+            <h3>Đăng Ký Thêm Sự Kiện</h3>
+
+            <form class="event-register-form">
+                <div class="form-group">
+                    <label for="event-sender-name">Tên người gửi (người đăng ký)</label>
+                    <input type="text" id="event-sender-name" name="event_sender_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="event-name">Tên sự kiện</label>
+                    <input type="text" id="event-name" name="event_name" required>
+                </div>
+
+                <div class="form-group row-group">
+                    <div class="half-width">
+                        <label for="event-lunar-date">Ngày âm lịch</label>
+                        <input type="text" id="event-lunar-date" name="event_lunar_date"
+                            placeholder="Ví dụ: 10/10/2026">
+                    </div>
+                    <div class="half-width">
+                        <label for="event-gregorian-date">Ngày dương lịch</label>
+                        <input type="date" id="event-gregorian-date" name="event_gregorian_date"
+                            placeholder="Ví dụ: 20/11/2026">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="event-location">Địa điểm sự kiện</label>
+                    <input type="text" id="event-location" name="event_location">
+                </div>
+
+                <div class="form-group">
+                    <label for="event-time">Chi tiết thời gian</label>
+                    <input type="text" id="event-time" name="event_time">
+                </div>
+
+                <div class="form-group row-group">
+                    <div class="half-width">
+                        <label for="event-repeat">Lặp lại / Không lặp</label>
+                        <select id="event-repeat" name="event_repeat">
+                            <option value="no-repeat">Không lặp</option>
+                            <option value="yearly">Hàng năm</option>
+                            <option value="monthly">Hàng tháng</option>
+                        </select>
+                    </div>
+                    <div class="half-width">
+                        <label for="event-notification">Gửi thông báo</label>
+                        <select id="event-notification" name="event_notification">
+                            <option value="yes">Có</option>
+                            <option value="no">Không</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="event-description">Mô tả chi tiết</label>
+                    <textarea id="event-description" name="event_description" rows="4"></textarea>
+                </div>
+
+                <!-- <div class="form-group">
+                    <label for="event-note">URL Ảnh</label>
+                    <textarea id="event-note" name="event_note" rows="2"></textarea>
+                </div> -->
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button event-register-close-button">Hủy bỏ</button>
+                    <button type="submit" class="submit-button">Lưu lại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Thêm Thông tin -->
+    <div id="add-member-modal" class="modal-overlay">
+        <div class="modal-content large-modal-content">
+            <span class="close-button add-close-button">&times;</span>
+            <h3>Thêm Thông Tin Thành Viên Mới</h3>
+
+            <form class="member-form" id="add-member-form">
+
+                <div class="form-group row-group">
+                    <div class="half-width">
+                        <label for="add-id-giadinh">ID Gia Đình</label>
+                        <input type="number" id="add-id-giadinh" name="IDGiaDinh" min="1" placeholder="Ví dụ: 3">
+                    </div>
+                    <div class="half-width">
+                        <label for="add-name">Họ và Tên (*)</label>
+                        <input type="text" id="add-name" name="Ten" required>
+                    </div>
+                </div>
+
+                <div class="form-group row-group">
+                    <div class="third-width">
+                        <label for="add-gender">Giới tính (*)</label>
+                        <select id="add-gender" name="GioiTinh" required>
+                            <option value="Nam">Nam</option>
+                            <option value="Nữ">Nữ</option>
+                        </select>
+                    </div>
+                    <div class="third-width">
+                        <label for="add-generation">Thế hệ</label>
+                        <input type="number" id="add-generation" name="TheHe" min="1" placeholder="Ví dụ: 3">
+                    </div>
+                    <div class="third-width">
+                        <label for="add-noisinh">Nơi Sinh</label>
+                        <input type="text" id="add-noisinh" name="NoiSinh" placeholder="Ví dụ: Hà Nội">
+                    </div>
+                </div>
+
+                <div class="form-group row-group">
+                    <div class="half-width">
+                        <label for="add-dob">Ngày Sinh</label>
+                        <input type="date" id="add-dob" name="NgaySinh" placeholder="YYYY-MM-DD">
+                    </div>
+                    <div class="half-width">
+                        <label for="add-dod">Ngày Mất</label>
+                        <input type="date" id="add-dod" name="NgayMat" placeholder="YYYY-MM-DD">
+                    </div>
+                </div>
+
+                <div class="form-group row-group">
+                    <div class="half-width">
+                        <label for="add-email">Email</label>
+                        <input type="email" id="add-email" name="Email">
+                    </div>
+                    <div class="half-width">
+                        <label for="add-sdt">Số Điện Thoại</label>
+                        <input type="text" id="add-sdt" name="SoDienThoai">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="add-image-url">URL Hình Ảnh (URLAnh)</label>
+                    <input type="url" id="add-image-url" name="URLAnh" placeholder="Dán đường dẫn ảnh đại diện"
+                        style="width: 99%; height: 35px; border: 1px solid #c99e69; border-radius: 5px; font-size: 16px; padding-left: 10px;">
+                </div>
+                <hr style="border-top: 1px solid #c99e69; margin: 20px 0;">
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button add-close-button">Hủy bỏ</button>
+                    <button type="submit" class="submit-button">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Thêm quan hệ con cái -->
+    <div id="add-child-modal" class="modal-overlay">
+        <div class="modal-content small-modal-content">
+            <span class="close-button add-child-close-button">&times;</span>
+            <h3>Thêm Quan Hệ Cha Mẹ - Con Cái</h3>
+
+            <form class="child-relationship-form" id="add-child-form">
+
+                <div class="form-group">
+                    <label for="add-id-cha">ID Cá Nhân Cha (*)</label>
+                    <input type="number" id="add-id-cha" name="IDCha" required placeholder="Nhập ID Cá Nhân của Cha">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-id-me">ID Cá Nhân Mẹ (*)</label>
+                    <input type="number" id="add-id-me" name="IDMe" placeholder="Nhập ID Cá Nhân của Mẹ">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-id-con">ID Cá Nhân Con (*)</label>
+                    <input type="number" id="add-id-con" name="IDCon" required placeholder="Nhập ID Cá Nhân của Con">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-loaiquanhe">Loại Quan Hệ</label>
+                    <input type="text" id="add-loaiquanhe" name="LoaiQuanHe" placeholder="Ví dụ: Con nuôi, Con ruột...">
+                </div>
+
+                <hr style="border-top: 1px solid #c99e69; margin: 20px 0;">
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button add-child-close-button">Hủy bỏ</button>
+                    <button type="submit" class="submit-button">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Thêm quan hệ hôn nhân -->
+    <div id="add-marriage-modal" class="modal-overlay">
+        <div class="modal-content small-modal-content">
+            <span class="close-button add-marriage-close-button">&times;</span>
+            <h3>Thêm Quan Hệ Hôn Nhân</h3>
+
+            <form class="marriage-relationship-form" id="add-marriage-form">
+
+                <div class="form-group">
+                    <label for="add-id-vc1">ID Cá Nhân Vợ/Chồng 1 (*)</label>
+                    <input type="number" id="add-id-vc1" name="IDVC1" required
+                        placeholder="Nhập ID Cá Nhân người thứ nhất">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-id-vc2">ID Cá Nhân Vợ/Chồng 2 (*)</label>
+                    <input type="number" id="add-id-vc2" name="IDVC2" required
+                        placeholder="Nhập ID Cá Nhân người thứ hai">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-marriage-date">Ngày Bắt Đầu Quan Hệ</label>
+                    <input type="date" id="add-marriage-date" name="NgayBatDau" placeholder="YYYY-MM-DD">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-marriage-status">Trạng Thái (*)</label>
+                    <select id="add-marriage-status" name="TrangThai" required>
+                        <option value="" disabled selected hidden>-- Chọn trạng thái --</option>
+                        <option value="Đã Kết Hôn">Đã Kết Hôn</option>
+                        <option value="Ly Hôn">Ly Hôn</option>
+                        <option value="Góa">Góa</option>
+                    </select>
+                </div>
+
+                <hr style="border-top: 1px solid #c99e69; margin: 20px 0;">
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button add-marriage-close-button">Hủy bỏ</button>
+                    <button type="submit" class="submit-button">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Quan hệ gia đình -->
+    <div id="add-family-modal" class="modal-overlay">
+        <div class="modal-content small-modal-content">
+            <span class="close-button add-family-close-button">&times;</span>
+            <h3>Thêm Gia Đình/Chi Nhánh Mới</h3>
+
+            <form class="family-form" id="add-family-form">
+
+                <div class="form-group">
+                    <label for="add-family-name">Tên Gia Đình</label>
+                    <input type="text" id="add-family-name" name="Ten" required
+                        placeholder="Ví dụ: Gia Đình Nguyễn Văn Cường">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-family-origin">Nơi Khởi Thủy</label>
+                    <input type="text" id="add-family-origin" name="NoiSinh" required
+                        placeholder="Ví dụ: Đà Nẵng, Làng A, Tỉnh B">
+                </div>
+
+                <div class="form-group">
+                    <label for="add-branch-name">Tên Nhánh</label>
+                    <input type="text" id="add-branch-name" name="TenNhanh" placeholder="Ví dụ: Chi 1, Nhánh 2">
+                </div>
+
+                <hr style="border-top: 1px solid #c99e69; margin: 20px 0;">
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button add-family-close-button">Hủy bỏ</button>
+                    <button type="submit" class="submit-button">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Thêm Admin -->
+    <div id="add-admin-modal" class="modal-overlay">
+        <div class="modal-content small-modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Cấp Quyền Admin</h3>
+
+            <form id="add-admin-form">
+                <div class="form-group">
+                    <label for="admin-user-id">ID Người Dùng:</label>
+                    <input type="number" id="admin-user-id" name="id" required placeholder="Ví dụ: 123">
+                </div>
+
+                <!-- <hr style="border-top: 1px solid #c99e69; margin: 20px 0;"> -->
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-button">Cấp Quyền Admin</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    <!-- Sửa thông tin thành viên -->
+    <div id="edit-member-modal" class="modal-overlay">
+        <div class="modal-content large-modal-content">
+            <span class="close-button edit-close-button">&times;</span>
+            <h3>Sửa Thông Tin Thành Viên (Bảng Nhân)</h3>
+
+            <form class="member-form" id="edit-member-form">
+
+                <div class="form-group row-group lookup-section">
+                    <div class="two-thirds-width">
+                        <label for="edit-id-lookup">ID Cá Nhân Thành Viên (*)</label>
+                        <input type="number" id="edit-id-lookup" name="IDLookup" required min="1"
+                            placeholder="Nhập ID Cá Nhân thành viên cần sửa (Ví dụ: 14)">
+                    </div>
+                    <div class="one-third-width" style="align-self: flex-end;">
+                        <button type="button" id="lookup-member-button" class="search-button"
+                            style="height: 30px; width: 90px; margin-bottom: 4px; background-color: #b8860b; color: white; border-radius: 4px; border: 1px solid white;">
+                            Tra cứu
+                        </button>
+                    </div>
+                    <input type="hidden" id="edit-id-canhan-hidden" name="IDCaNhan">
+                </div>
+
+                <hr style="border-top: 1px dashed #aaa; margin: 15px 0;">
+
+                <div class="form-group row-group">
+                    <div class="half-width">
+                        <label for="edit-id-giadinh">ID Gia Đình/Chi Nhánh (*)</label>
+                        <input type="number" id="edit-id-giadinh" name="IDGiaDinh" min="1">
+                    </div>
+                    <div class="half-width">
+                        <label for="edit-name">Họ và Tên (*)</label>
+                        <input type="text" id="edit-name" name="Ten" required>
+                    </div>
+                </div>
+
+                <div class="form-group row-group">
+                    <div class="third-width">
+                        <label for="edit-gender">Giới tính (*)</label>
+                        <select id="edit-gender" name="GioiTinh" required>
+                            <option value="Nam">Nam</option>
+                            <option value="Nữ">Nữ</option>
+                        </select>
+                    </div>
+                    <div class="third-width">
+                        <label for="edit-generation">Thế hệ</label>
+                        <input type="number" id="edit-generation" name="TheHe" min="1">
+                    </div>
+                    <div class="third-width">
+                        <label for="edit-noisinh">Nơi Sinh</label>
+                        <input type="text" id="edit-noisinh" name="NoiSinh">
+                    </div>
+                </div>
+
+                <div class="form-group row-group">
+                    <div class="half-width">
+                        <label for="edit-dob">Ngày Sinh</label>
+                        <input type="date" id="edit-dob" name="NgaySinh">
+                    </div>
+                    <div class="half-width">
+                        <label for="edit-dod">Ngày Mất</label>
+                        <input type="date" id="edit-dod" name="NgayMat">
+                    </div>
+                </div>
+
+                <div class="form-group row-group">
+                    <div class="half-width">
+                        <label for="edit-email">Email</label>
+                        <input type="email" id="edit-email" name="Email">
+                    </div>
+                    <div class="half-width">
+                        <label for="edit-sdt">Số Điện Thoại</label>
+                        <input type="text" id="edit-sdt" name="SoDienThoai">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-image-url">URL Hình Ảnh</label>
+                    <input type="url" id="edit-image-url" name="URLAnh"
+                        style="width: 99%; height: 35px; border: 1px solid #c99e69; border-radius: 5px; font-size: 16px; padding-left: 10px;">
+                </div>
+
+                <hr style="border-top: 1px solid #c99e69; margin: 20px 0;">
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button edit-close-button">Hủy bỏ</button>
+                    <button type="submit" class="submit-button">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Sửa quan hệ con cái -->
+    <div id="edit-child-modal" class="modal-overlay">
+        <div class="modal-content small-modal-content">
+            <span class="close-button edit-child-close-button">&times;</span>
+            <h3>Sửa Quan Hệ Cha Mẹ - Con Cái</h3>
+
+            <form class="child-relationship-form" id="edit-child-form">
+
+                <div class="form-group row-group lookup-section">
+                    <div class="two-thirds-width">
+                        <label for="edit-lookup-identifier">ID Con (*)</label>
+                        <input type="number" id="edit-lookup-identifier" name="LookupIdentifier" required
+                            placeholder="Nhập ID Cá Nhân của Con để tra cứu">
+                    </div>
+                    <div class="one-third-width" style="align-self: flex-end;">
+                        <button type="button" id="lookup-child-relation-button" class="search-button"
+                            style="height: 30px; width: 90px; margin-bottom: 4px; background-color: #b8860b; color: white; border-radius: 4px; border: 1px solid white;">
+                            Tra cứu
+                        </button>
+                    </div>
+                    <input type="hidden" id="edit-id-quanhe-hidden" name="IDQuanHe">
+                </div>
+
+                <hr style="border-top: 1px dashed #aaa; margin: 15px 0;">
+
+                <div class="form-group">
+                    <label for="edit-id-cha">ID Cha (*)</label>
+                    <input type="number" id="edit-id-cha" name="IDCha" placeholder="ID của Cha">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-id-me">ID Mẹ (*)</label>
+                    <input type="number" id="edit-id-me" name="IDMe" placeholder="ID của Mẹ">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-id-con">ID Con (*)</label>
+                    <input type="number" id="edit-id-con" name="IDCon" placeholder="ID của Con">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-loaiquanhe">Loại Quan Hệ</label>
+                    <input type="text" id="edit-loaiquanhe" name="LoaiQuanHe"
+                        placeholder="Ví dụ: Con nuôi, Con ruột...">
+                </div>
+
+                <hr style="border-top: 1px solid #c99e69; margin: 20px 0;">
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button edit-child-close-button">Hủy bỏ</button>
+                    <button type="submit" id="edit-child-submit-button" class="submit-button">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Sửa quan hệ hôn nhân -->
+    <div id="edit-marriage-modal" class="modal-overlay">
+        <div class="modal-content small-modal-content">
+            <span class="close-button edit-marriage-close-button">&times;</span>
+            <h3 id="edit-marriage-details-header">Sửa Quan Hệ Hôn Nhân</h3>
+
+            <form class="marriage-relationship-form" id="edit-marriage-form">
+                <div class="form-group row-group lookup-section">
+                    <div class="two-thirds-width">
+                        <label for="edit-marriage-lookup-identifier">ID Hôn Nhân (*)</label>
+                        <input type="text" id="edit-marriage-lookup-identifier" name="LookupIdentifier" required
+                            placeholder="Nhập ID Kết Hôn để tra cứu (Ví dụ: 1)">
+                    </div>
+                    <div class="one-third-width" style="align-self: flex-end;">
+                        <button type="button" id="lookup-marriage-relation-button" class="search-button"
+                            style="height: 30px; width: 90px; margin-bottom: 4px; background-color: #b8860b; color: white; border-radius: 4px; border: 1px solid white;">
+                            Tra cứu
+                        </button>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px dashed #aaa; margin: 15px 0;">
+
+                <div class="form-group">
+                    <label for="edit-spouse1-id">ID Chồng (*)</label>
+                    <input type="number" id="edit-spouse1-id" name="IDChong" required disabled placeholder="ID Chồng">
+                    <!-- <input type="hidden" id="edit-id-vochong1-hidden" name="IDVoChong1"> -->
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-spouse2-id">ID Vợ (*)</label>
+                    <input type="number" id="edit-spouse2-id" name="IDVo" required disabled placeholder="ID Vợ">
+                    <!-- <input type="hidden" id="edit-id-vochong2-hidden" name="IDVoChong2"> -->
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="edit-marriage-date">Ngày Bắt Đầu (*)</label>
+                    <input type="date" id="edit-marriage-date" name="NgayBatDau" required disabled>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="edit-marriage-status">Trạng Thái (*)</label>
+                    <select id="edit-marriage-status" name="TrangThai" required disabled>
+                        <option value="Đã Kết Hôn">Đã Kết Hôn</option>
+                        <option value="Ly Hôn">Đã Ly Hôn</option>
+                    </select>
+                </div>
+
+                <input type="hidden" id="edit-id-kethon-hidden" name="IDKetHon">
+
+                <hr style="border-top: 1px solid #c99e69; margin: 20px 0;">
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button edit-marriage-close-button">Hủy bỏ</button>
+                    <button type="submit" id="edit-marriage-submit-button" class="submit-button" disabled>Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Sửa thông tin gia đình -->
+    <div id="edit-family-modal" class="modal-overlay">
+        <div class="modal-content small-modal-content">
+            <span class="close-button edit-family-close-button">&times;</span>
+            <h3 id="edit-family-details-header">Sửa Thông Tin Gia Đình</h3>
+
+            <form class="family-form" id="edit-family-form">
+                <div class="form-group row-group lookup-section">
+                    <div class="two-thirds-width">
+                        <label for="edit-family-lookup-identifier">ID Gia Đình (*)</label>
+                        <input type="text" id="edit-family-lookup-identifier" name="LookupIdentifier" required
+                            placeholder="Nhập ID Gia Đình để tra cứu (Ví dụ: 1)">
+                    </div>
+                    <div class="one-third-width" style="align-self: flex-end;">
+                        <button type="button" id="lookup-family-button" class="search-button"
+                            style="height: 30px; width: 90px; margin-bottom: 4px; background-color: #b8860b; color: white; border-radius: 4px; border: 1px solid white;">
+                            Tra cứu
+                        </button>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px dashed #aaa; margin: 15px 0;">
+
+                <div class="form-group">
+                    <label for="edit-family-name">Tên Gia Đình (*)</label>
+                    <input type="text" id="edit-family-name" name="Ten" required placeholder="Ví dụ: Gia Đình Khởi Tổ">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-family-birthplace">Nơi Sinh (*)</label>
+                    <input type="text" id="edit-family-birthplace" name="NoiSinh" required
+                        placeholder="Ví dụ: Làng A, Tỉnh B">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-family-branchname">Tên Nhánh (*)</label>
+                    <input type="text" id="edit-family-branchname" name="TenNhanh" required
+                        placeholder="Ví dụ: Chi Lớn, Chi 1">
+                </div>
+
+                <input type="hidden" id="edit-id-giadinh-hidden" name="IDGiaDinh">
+
+                <hr style="border-top: 1px solid #c99e69; margin: 20px 0;">
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button edit-family-close-button">Hủy bỏ</button>
+                    <button type="submit" id="edit-family-submit-button" class="submit-button" disabled>Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Xóa thành viên -->
+    <div id="delete-member-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button delete-close-button">&times;</span>
+            <h3>XÓA THÔNG TIN THÀNH VIÊN</h3>
+            <form id="delete-member-form">
+                <div class="form-group">
+                    <label for="delete-member-identifier">Nhập ID hoặc Họ Tên Thành Viên:</label>
+                    <input type="text" id="delete-member-identifier" name="identifier" required>
+                </div>
+
+                <p class="warning-text">⚠️ **CẢNH BÁO:** Hành động này sẽ xóa vĩnh viễn thông tin thành viên khỏi hệ
+                    thống
+                    và không thể hoàn tác.</p>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-button delete-button">XÁC NHẬN XÓA</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Xóa quan hệ con cái -->
+    <div id="delete-child-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button delete-child-close-button">&times;</span>
+            <h3>XÓA QUAN HỆ CON CÁI</h3>
+            <form id="delete-child-form">
+                <div class="form-group">
+                    <label for="delete-child-identifier">Nhập ID Quan Hệ Cha Mẹ-Con:</label>
+                    <input type="text" id="delete-child-identifier" name="identifier" required>
+                </div>
+
+                <p class="warning-text">⚠️ **CẢNH BÁO:** Thao tác này chỉ xóa quan hệ con cái, không xóa thông tin cá
+                    nhân
+                    của người đó.</p>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-button delete-button">XÁC NHẬN XÓA</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Xóa quan hệ hôn nhân -->
+    <div id="delete-marriage-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button delete-marriage-close-button">&times;</span>
+            <h3>XÓA QUAN HỆ HÔN NHÂN</h3>
+            <form id="delete-marriage-form">
+                <div class="form-group">
+                    <label for="delete-marriage-identifier">Nhập ID Quan Hệ Hôn Nhân (ID Đám Cưới):</label>
+                    <input type="text" id="delete-marriage-identifier" name="identifier" required>
+                </div>
+
+                <p class="warning-text">⚠️ **CẢNH BÁO:** Thao tác này xóa quan hệ hôn nhân, không xóa thông tin cá nhân
+                    của
+                    vợ/chồng.</p>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-button delete-button">XÁC NHẬN XÓA</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Xóa gia đình -->
+    <div id="delete-family-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-button delete-family-close-button">&times;</span>
+            <h3>XÓA GIA ĐÌNH</h3>
+            <form id="delete-family-form">
+                <div class="form-group">
+                    <label for="delete-family-identifier">Nhập ID hoặc Tên Gia Đình:</label>
+                    <input type="text" id="delete-family-identifier" name="identifier" required>
+                </div>
+
+                <p class="warning-text">⚠️ **CẢNH BÁO:** Hành động này sẽ xóa vĩnh viễn dữ liệu tổ chức/cấu trúc Gia
+                    đình
+                    này.</p>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-button delete-button">XÁC NHẬN XÓA</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Xóa Admin -->
+    <div id="delete-admin-modal" class="modal-overlay">
+        <div class="modal-content small-modal-content">
+            <span class="close-button delete-admin-close-button">&times;</span>
+            <h3>XÓA QUYỀN ADMIN</h3>
+
+            <form id="delete-admin-form">
+                <div class="form-group">
+                    <label for="delete-admin-user-id">ID Người Dùng Admin:</label>
+                    <input type="number" id="delete-admin-user-id" name="id" required placeholder="Ví dụ: 123">
+                </div>
+
+                <p class="warning-text">⚠️ **CẢNH BÁO:** Hành động này sẽ loại bỏ quyền Admin của người dùng này.</p>
+
+                <div class="form-actions">
+                    <button type="submit" class="submit-button delete-button">XÁC NHẬN HẠ QUYỀN</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <main id="spa-content" class="content-container">
+    </main>
+
+    <script src="../script/lib/d3.v7.min.js"></script>
+
+    <script type="module" src="../script/data.js"></script>
+    <script type="module" src="../script/templating.js"></script>
+    <script type="module" src="../script/modals.js"></script>
+    <script type="module" src="../script/spa.js"></script>
+    <script type="module" src="../script/app.js"></script>
+</body>
+
+</html>

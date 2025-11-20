@@ -1,0 +1,628 @@
+/* css/modals.css */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+/* 1. Modal OVERLAY & BASE (Chung cho tất cả) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal-overlay.is-visible {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.modal-content {
+    background-color: #fffaf0;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+    margin: auto;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.spa-nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding-bottom: 20px;
+}
+
+.nav-button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    border-radius: 4px;
+    position: relative;
+    width: 130px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Dancing Script', cursive, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #6a532d;
+    text-shadow: 0.5px 0.5px 0 #fff;
+
+    background-color: #fffaf0;
+    border: 2px solid #b8860b;
+    transition: all 0.2s ease;
+
+    /* Viền giả lập */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3), 0 0 0 4px #4c3a1b;
+}
+
+.nav-button:hover {
+    background-color: #f0e6c6;
+    border-color: #8b5e2b;
+    transform: translateY(-2px);
+}
+
+.nav-button.active {
+    background-color: #b8860b;
+    color: #fff;
+    border-color: #6a532d;
+    text-shadow: 1px 1px 1px #333;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3), 0 0 0 4px #4c3a1b;
+}
+
+.nav-button.active:hover {
+    background-color: #a07820;
+}
+
+/* Nút đóng (X) */
+.close-button {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #333;
+}
+
+/* Tiêu đề chung trong Modal */
+.modal-content h2,
+.modal-content h3 {
+    text-align: center;
+    color: #8b0000;
+    margin-bottom: 25px;
+}
+
+.modal-content h3 {
+    padding-bottom: 10px;
+    border-bottom: 2px solid #b8860b;
+}
+
+
+/* --- Form Groups (Quy tắc nhập liệu chung) --- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #6a532d;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #c99e69;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+.form-group .submit-button {
+    background-color: #b8860b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* 2. Modal ĐĂNG NHẬP & Các nút Submit chính */
+.submit-login-button,
+.submit-proposal-button {
+    width: 100%;
+    background-color: #b8860b;
+    color: white;
+    border: none;
+    padding: 12px;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 18px;
+    transition: background-color 0.3s;
+}
+
+.submit-login-button:hover,
+.submit-proposal-button:hover {
+    background-color: #8b5e2b;
+}
+
+
+/* 3. Modal ĐỀ XUẤT & ADMIN (Thêm, Sửa, Xóa) */
+/* Kích thước lớn hơn cho form Đề xuất, Thêm, Sửa */
+.modal-content.large-modal-content {
+    max-width: 600px;
+}
+
+/* Kích thước trung bình cho Modal Sự Kiện */
+.medium-modal-content {
+    max-width: 650px;
+}
+
+/* Bố cục 2, 3 cột bên trong form */
+.row-group {
+    display: flex;
+    gap: 20px;
+}
+
+.half-width {
+    flex: 1;
+}
+
+.third-width {
+    flex: 0 0 calc(33.333% - 13.333px);
+    /* 1/3 trừ khoảng cách gap */
+}
+
+
+/* Nút hành động ở cuối form */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-actions .submit-button,
+.form-actions .cancel-button {
+    width: auto !important;
+    padding: 10px 25px;
+    font-size: 16px;
+    display: inline-block;
+}
+
+.form-actions .submit-button {
+    background-color: #b8860b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.form-actions .submit-button:hover {
+    background-color: #8b5e2b;
+}
+
+.cancel-button {
+    background-color: #999;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+.cancel-button:hover {
+    background-color: #777;
+}
+
+.disabled-input {
+    background-color: #e9e9e9;
+    cursor: not-allowed;
+}
+
+/* css user login success */
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-left: 20px;
+    z-index: 1000;
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid #c9a14a;
+    object-fit: cover;
+}
+
+.user-dropdown {
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background: #fffaf0;
+    border: 1px solid #c9a14a;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    padding: 12px 16px;
+    width: 220px;
+    z-index: 1000;
+}
+
+.user-dropdown p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #5a4a2f;
+}
+
+.user-dropdown button {
+    width: 100%;
+    background: #c9a14a;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    padding: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ? */
+.dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+    z-index: 2000;
+}
+
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background: #e0d8c0;
+    border: 1px solid #c9a14a;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    padding: 12px 16px;
+    width: 260px;
+    z-index: 1000;
+}
+
+.dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 6px 15px;
+    /* background-color: #c9a14a; */
+    /* border: 1px solid #b8860b; */
+    border-radius: 6px;
+    margin-bottom: 5px;
+    text-align: left;
+    font-size: 18px;
+    /* color: #5a3e10; */
+    cursor: pointer;
+    /* transition: background-color 0.2s; */
+    font-family: 'Dancing Script', cursive, sans-serif;
+    /* font-size: 20px; */
+    font-weight: 700;
+    color: #6a532d;
+    text-shadow: 0.5px 0.5px 0 #fff;
+
+    background-color: #fffaf0;
+    border: 2px solid #b8860b;
+    transition: all 0.2s ease;
+
+    /* Viền giả lập */
+    /* box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3), 0 0 0 4px #4c3a1b; */
+}
+
+.dropdown-item:hover {
+    background-color: #f0e6c6;
+    border-color: #8b5e2b;
+    transform: translateY(-2px);
+}
+
+.nav-button-phido {
+    display: flex;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    position: relative;
+    width: 170px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #6a532d;
+    text-shadow: 0.5px 0.5px 0 #fff;
+
+    background-color: #fffaf0;
+    border: 2px solid #b8860b;
+    transition: all 0.2s ease;
+
+    /* Viền giả lập */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3), 0 0 0 4px #4c3a1b;
+}
+
+.nav-button-phido:hover {
+    background-color: #f0e6c6;
+    border-color: #8b5e2b;
+    transform: translateY(-2px);
+}
+
+.nav-button-phido.active {
+    background-color: #b8860b;
+    color: #fff;
+    border-color: #6a532d;
+    text-shadow: 1px 1px 1px #333;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3), 0 0 0 4px #4c3a1b;
+}
+
+.nav-button-phido.active:hover {
+    background-color: #a07820;
+}
+
+.dropdown-menu-phido {
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background: #fffaf0;
+    border: 1px solid #c9a14a;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    padding: 12px 16px;
+    width: 140px;
+    z-index: 1000;
+}
+
+.dropdown-item-phido {
+    display: block;
+    width: 100%;
+    padding: 6px 15px;
+    /* background-color: #c9a14a; */
+    /* border: 1px solid #b8860b; */
+    border-radius: 6px;
+    margin-bottom: 5px;
+    text-align: left;
+    font-size: 16px;
+    /* color: #5a3e10; */
+    cursor: pointer;
+    /* transition: background-color 0.2s; */
+    /* font-size: 20px; */
+    font-weight: 700;
+    color: #6a532d;
+    text-shadow: 0.5px 0.5px 0 #fff;
+
+    background-color: #e0d8c0;
+    border: 2px solid #b8860b;
+    transition: all 0.2s ease;
+
+    /* Viền giả lập */
+    /* box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3), 0 0 0 4px #4c3a1b; */
+}
+
+.dropdown-item-phido:hover {
+    background-color: #f0e6c6;
+    border-color: #8b5e2b;
+    transform: translateY(-2px);
+}
+
+
+/* Định kiểu chung cho biểu tượng checkbox */
+.checkbox-icon {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #5d4037;
+    /* Màu viền */
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border-radius: 3px;
+    /* Font size nhỏ hơn để biểu tượng tích vừa khung */
+    font-size: 10px;
+}
+
+.nav-button-phido .checkbox-icon {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #5d4037;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border-radius: 3px;
+    font-size: 14px;
+    /* Tăng font size cho dấu tích */
+    line-height: 1;
+}
+
+/* Ẩn biểu tượng tích mặc định */
+.nav-button-phido .checkbox-icon::after {
+    content: '';
+    visibility: hidden;
+}
+
+/* HIỂN THỊ DẤU TÍCH khi nút đang ở trạng thái 'checked' */
+.nav-button-phido.checked {
+    /* Áp dụng màu nền khi CHECKED */
+    background-color: #dbc3a7;
+    /* Màu nền đậm hơn khi checked */
+}
+
+.nav-button-phido.checked .checkbox-icon::after {
+    /* Sử dụng mã Unicode Hex \2713 (✓) */
+    content: '\2713';
+    color: #5d4037;
+    visibility: visible;
+    transform: translateY(-0.5px);
+    /* Tùy chỉnh căn giữa */
+    font-weight: bold;
+}
+
+/* Ẩn menu mặc định */
+.hidden {
+    display: none;
+}
+
+/* Css danh sách */
+/* ... Các quy tắc CSS khác ... */
+
+#member-list-table th,
+#member-list-table td {
+    border: 1px solid #e0e0e0;
+    /* Viền mỏng, nhẹ hơn */
+    text-align: center;
+    vertical-align: middle;
+    padding: 10px 8px;
+    /* Tăng padding để có khoảng trống */
+}
+
+/* Màu nền cho tiêu đề (thead) */
+#member-list-table thead th {
+    background-color: #f9cb69;
+    color: #333;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* 🎯 Định dạng Hàng Xen Kẽ (Zebra-striping) cho tbody */
+/* Hàng chẵn (even rows) */
+#member-list-table tbody tr:nth-child(even) {
+    background-color: #feecc5;
+    /* Màu nền rất nhạt */
+}
+
+/* Hàng lẻ (odd rows) */
+#member-list-table tbody tr:nth-child(odd) {
+    background-color: #fffaf0;
+}
+
+/* 🎯 Hiệu ứng Di Chuột (Hover effect) */
+#member-list-table tbody tr:hover {
+    background-color: #e0f2f7;
+    /* Màu xanh nhạt khi di chuột */
+    cursor: default;
+    transition: background-color 0.3s ease;
+}
+
+
+/* HOẠT ĐỘNG */
+.admin-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    /* margin-bottom: 10px; */
+}
+
+.tab-button {
+    background-color: #b8860b;
+    height: 35px;
+    width: 200px;
+    color: white;
+    font-size: 17px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Mặc định, ẩn tất cả nội dung Tab */
+.tab-content {
+    display: none;
+    padding: 15px 0;
+    /* Thêm padding nếu cần */
+}
+
+/* Chỉ hiển thị nội dung Tab có class active */
+.tab-content.active {
+    display: block;
+}
+
+/* (Tùy chọn) Thêm CSS cho nút tab active */
+.admin-tabs .tab-button.active {
+    background-color: #9d7205;
+    /* Màu nền cho nút đang active */
+    border-bottom: 3px solid #543d12;
+    /* Đường viền chân để đánh dấu */
+    font-weight: bold;
+}
+
+#admin-activities-button,
+/* Nút Tab trong Modal */
+#event-review-tab-button {
+    position: relative;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ff0000;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 6px;
+    border-radius: 50%;
+    min-width: 15px;
+    text-align: center;
+    /* ... */
+}
